@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduTrack — Attendance Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root {
+  --bg: #0a0f1e;
+  --bg2: #0d1428;
+  --card: #111827;
+  --card2: #1a2236;
+  --border: #1e2d4a;
+  --accent: #3b82f6;
+  --accent2: #60a5fa;
+  --accent3: #1d4ed8;
+  --teal: #14b8a6;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --sidebar: #080d1a;
+  --radius: 12px;
+  --radius2: 8px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow2: 0 2px 12px rgba(0,0,0,0.3);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+
+/* ===== PAGES ===== */
+.page{display:none;height:100vh;width:100vw}
+.page.active{display:flex}
+
+/* ========== LOGIN PAGE ========== */
+#login-page{
+  background: linear-gradient(135deg, #020817 0%, #0a0f1e 50%, #051430 100%);
+  align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.login-bg-shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.shape{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.12}
+.shape1{width:500px;height:500px;background:#3b82f6;top:-100px;left:-100px;animation:float1 8s ease-in-out infinite}
+.shape2{width:400px;height:400px;background:#14b8a6;bottom:-80px;right:-80px;animation:float2 10s ease-in-out infinite}
+.shape3{width:300px;height:300px;background:#6366f1;top:40%;left:60%;animation:float1 12s ease-in-out infinite reverse}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(20px)}}
+
+.grid-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.login-card{
+  position:relative;z-index:10;
+  background:rgba(17,24,39,0.8);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(59,130,246,0.2);
+  border-radius:20px;
+  padding:48px 40px;
+  width:420px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+  animation:fadeUp 0.6s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.login-logo{text-align:center;margin-bottom:36px}
+.logo-icon{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,#3b82f6,#14b8a6);
+  border-radius:16px;margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;color:#fff;
+  box-shadow:0 8px 24px rgba(59,130,246,0.4);
+}
+.logo-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--text)}
+.logo-title span{color:var(--accent2)}
+.logo-sub{font-size:12px;color:var(--text3);margin-top:4px;letter-spacing:0.5px}
+.login-tabs{display:flex;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:28px;gap:4px}
+.login-tab{flex:1;padding:10px;text-align:center;border:none;background:transparent;color:var(--text3);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;border-radius:7px;cursor:pointer;transition:all 0.2s}
+.login-tab.active{background:var(--accent);color:#fff;font-weight:600}
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px;letter-spacing:0.3px}
+.form-input{
+  width:100%;padding:12px 14px 12px 42px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--radius2);color:var(--text);
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  transition:all 0.2s;outline:none;
+}
+.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,0.15)}
+.input-wrap{position:relative}
+.input-wrap .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px}
+.login-btn{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+  border:none;border-radius:var(--radius2);color:#fff;
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all 0.2s;letter-spacing:0.3px;
+  box-shadow:0 4px 16px rgba(59,130,246,0.3);
+  margin-top:8px;
+}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(59,130,246,0.45)}
+.login-btn:active{transform:translateY(0)}
+.login-hint{text-align:center;margin-top:20px;font-size:12px;color:var(--text3)}
+.login-hint span{color:var(--accent2)}
+.login-error{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:10px 14px;font-size:13px;color:#fca5a5;margin-bottom:14px;display:none}
+
+/* ========== APP LAYOUT ========== */
+#app-page{flex-direction:row}
+.sidebar{
+  width:240px;min-width:240px;height:100vh;
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  overflow-y:auto;overflow-x:hidden;
+  transition:width 0.3s;
+}
+.sidebar-header{padding:24px 20px 20px;border-bottom:1px solid var(--border)}
+.sidebar-logo{display:flex;align-items:center;gap:10px}
+.sidebar-logo-icon{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,#3b82f6,#14b8a6);
+  border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:#fff;flex-shrink:0;
+}
+.sidebar-logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--text)}
+.sidebar-logo-text span{color:var(--accent2)}
+.sidebar-nav{flex:1;padding:16px 12px;overflow-y:auto}
+.nav-section{margin-bottom:24px}
+.nav-section-title{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;padding:0 8px;margin-bottom:8px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:9px;
+  color:var(--text2);font-size:13px;font-weight:500;
+  cursor:pointer;transition:all 0.15s;margin-bottom:2px;
+  border:1px solid transparent;
+}
+.nav-item:hover{background:var(--card);color:var(--text)}
+.nav-item.active{background:rgba(59,130,246,0.15);color:var(--accent2);border-color:rgba(59,130,246,0.2)}
+.nav-item i{width:18px;text-align:center;font-size:14px}
+.sidebar-footer{padding:16px 12px;border-top:1px solid var(--border)}
+.user-card{display:flex;align-items:center;gap:10px;padding:10px;background:var(--card);border-radius:10px}
+.user-avatar{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.user-info{flex:1;min-width:0}
+.user-name{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{font-size:11px;color:var(--text3)}
+.logout-btn{width:28px;height:28px;border:none;background:transparent;color:var(--text3);cursor:pointer;border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.logout-btn:hover{background:rgba(239,68,68,0.15);color:var(--red)}
+
+/* ========== MAIN ========== */
+.main{flex:1;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.topbar{
+  height:64px;min-height:64px;
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+  padding:0 24px;gap:16px;
+}
+.topbar-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text);flex:1}
+.topbar-sub{font-size:12px;color:var(--text3);font-weight:400;font-family:'DM Sans',sans-serif;margin-left:10px}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:36px;height:36px;border:1px solid var(--border);background:var(--card);border-radius:9px;cursor:pointer;color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all 0.2s}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent2)}
+.content{flex:1;overflow-y:auto;padding:24px}
+
+/* ========== CARDS ========== */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;
+  position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--card-accent, linear-gradient(90deg,#3b82f6,#14b8a6));
+}
+.stat-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;margin-bottom:14px;
+}
+.stat-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--text);line-height:1}
+.stat-label{font-size:12px;color:var(--text3);margin-top:6px;font-weight:500}
+.stat-delta{font-size:11px;margin-top:8px}
+.stat-delta.up{color:var(--green)}
+.stat-delta.down{color:var(--red)}
+
+/* ========== TABLE ========== */
+.table-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:24px}
+.table-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border)}
+.table-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.table-actions{display:flex;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all 0.2s;border:none;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#2563eb}
+.btn-danger{background:rgba(239,68,68,0.12);color:var(--red);border:1px solid rgba(239,68,68,0.2)}
+.btn-danger:hover{background:rgba(239,68,68,0.2)}
+.btn-teal{background:rgba(20,184,166,0.12);color:var(--teal);border:1px solid rgba(20,184,166,0.2)}
+.btn-teal:hover{background:rgba(20,184,166,0.2)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--card2);color:var(--text)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-warn{background:rgba(245,158,11,0.12);color:var(--yellow);border:1px solid rgba(245,158,11,0.2)}
+.btn-warn:hover{background:rgba(245,158,11,0.2)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;padding:12px 16px;text-align:left;background:var(--bg2);border-bottom:1px solid var(--border)}
+td{padding:14px 16px;border-bottom:1px solid var(--border);color:var(--text2);font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,0.02)}
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;
+}
+.badge-green{background:rgba(34,197,94,0.12);color:var(--green);border:1px solid rgba(34,197,94,0.2)}
+.badge-red{background:rgba(239,68,68,0.12);color:var(--red);border:1px solid rgba(239,68,68,0.2)}
+.badge-yellow{background:rgba(245,158,11,0.12);color:var(--yellow);border:1px solid rgba(245,158,11,0.2)}
+.badge-blue{background:rgba(59,130,246,0.12);color:var(--accent2);border:1px solid rgba(59,130,246,0.2)}
+.badge-teal{background:rgba(20,184,166,0.12);color:var(--teal);border:1px solid rgba(20,184,166,0.2)}
+
+/* ========== ATTENDANCE BAR ========== */
+.att-bar-wrap{display:flex;align-items:center;gap:10px}
+.att-bar{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.att-bar-fill{height:100%;border-radius:3px;transition:width 0.4s}
+.att-pct{font-size:12px;font-weight:700;min-width:36px;text-align:right}
+.att-high .att-bar-fill{background:var(--green)}
+.att-high .att-pct{color:var(--green)}
+.att-low .att-bar-fill{background:var(--red)}
+.att-low .att-pct{color:var(--red)}
+
+/* ========== MODAL ========== */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);
+  z-index:1000;display:none;align-items:center;justify-content:center;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:0;width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;
+  box-shadow:0 25px 60px rgba(0,0,0,0.5);animation:modalIn 0.25s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border)}
+.modal-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text)}
+.modal-close{width:30px;height:30px;border:none;background:var(--card2);color:var(--text2);border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.modal-close:hover{background:rgba(239,68,68,0.15);color:var(--red)}
+.modal-body{padding:24px}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--border)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group2{margin-bottom:16px}
+.form-label2{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.form-control{width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color 0.2s}
+.form-control:focus{border-color:var(--accent)}
+select.form-control option{background:var(--card)}
+
+/* ========== ATTENDANCE MARKING ========== */
+.student-att-list{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;padding-right:4px}
+.student-att-row{
+  display:flex;align-items:center;gap:12px;
+  background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;
+  transition:border-color 0.2s;
+}
+.student-att-row.present{border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.04)}
+.student-att-row.absent{border-color:rgba(239,68,68,0.3);background:rgba(239,68,68,0.04)}
+.stu-att-info{flex:1}
+.stu-att-name{font-size:13px;font-weight:600;color:var(--text)}
+.stu-att-id{font-size:11px;color:var(--text3)}
+.att-toggle{display:flex;gap:4px}
+.att-btn{
+  padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;
+  border:1px solid var(--border);background:transparent;color:var(--text3);transition:all 0.15s;font-family:'DM Sans',sans-serif;
+}
+.att-btn.sel-present{background:rgba(34,197,94,0.15);border-color:var(--green);color:var(--green)}
+.att-btn.sel-absent{background:rgba(239,68,68,0.15);border-color:var(--red);color:var(--red)}
+
+/* ========== DASHBOARD CHARTS ========== */
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.chart-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:16px}
+.donut-wrap{display:flex;align-items:center;gap:24px}
+.donut-svg{flex-shrink:0}
+.donut-legend{display:flex;flex-direction:column;gap:10px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.legend-val{font-weight:700;color:var(--text);margin-left:auto;padding-left:12px}
+.bar-chart{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:12px}
+.bar-label{width:80px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-outer{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.bar-inner{height:100%;border-radius:4px}
+.bar-num{width:32px;text-align:right;font-weight:600;color:var(--text)}
+
+/* ========== STUDENT ATTENDANCE VIEW ========== */
+.att-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.att-sum-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;text-align:center;position:relative;overflow:hidden;
+}
+.att-sum-val{font-family:'Syne',sans-serif;font-size:32px;font-weight:800}
+.att-sum-label{font-size:11px;color:var(--text3);margin-top:4px;font-weight:600;letter-spacing:0.3px}
+.att-sum-card.critical .att-sum-val{color:var(--red)}
+.att-sum-card.safe .att-sum-val{color:var(--green)}
+.att-sum-card.neutral .att-sum-val{color:var(--accent2)}
+
+/* ========== SUBJECT CARDS ========== */
+.subject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.subject-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;cursor:pointer;transition:all 0.2s;
+}
+.subject-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.subj-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:12px}
+.subj-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.subj-teacher{font-size:11px;color:var(--text3);margin-bottom:14px}
+.subj-type{font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase}
+
+/* ========== SEARCH ========== */
+.search-wrap{position:relative;flex:1}
+.search-input{width:100%;padding:9px 14px 9px 36px;background:var(--bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color 0.2s}
+.search-input:focus{border-color:var(--accent)}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px}
+
+/* ========== NOTIFICATION ========== */
+.notif{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:14px 18px;font-size:13px;color:var(--text);
+  box-shadow:var(--shadow);display:none;align-items:center;gap:10px;
+  animation:slideInRight 0.3s ease;min-width:220px;
+}
+@keyframes slideInRight{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.notif.show{display:flex}
+.notif-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.notif.success .notif-icon{background:rgba(34,197,94,0.15);color:var(--green)}
+.notif.error .notif-icon{background:rgba(239,68,68,0.15);color:var(--red)}
+.notif.info .notif-icon{background:rgba(59,130,246,0.15);color:var(--accent2)}
+
+/* ========== MISC ========== */
+.page-section{margin-bottom:24px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.empty-state{text-align:center;padding:48px 24px;color:var(--text3)}
+.empty-state i{font-size:36px;margin-bottom:12px;opacity:0.4}
+.empty-state p{font-size:14px}
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;background:rgba(59,130,246,0.12);color:var(--accent2)}
+.detained-badge{background:rgba(239,68,68,0.15);color:var(--red);border:1px solid rgba(239,68,68,0.3);border-radius:6px;font-size:11px;font-weight:700;padding:2px 8px;display:inline-block}
+.avatar{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.flex{display:flex}
+.items-center{align-items:center}
+.gap-8{gap:8px}
+.gap-4{gap:4px}
+.tooltip{position:relative}
+.tooltip-text{
+  position:absolute;bottom:calc(100%+6px);left:50%;transform:translateX(-50%);
+  background:var(--card2);color:var(--text);font-size:11px;padding:5px 10px;
+  border-radius:6px;white-space:nowrap;pointer-events:none;
+  border:1px solid var(--border);opacity:0;transition:opacity 0.2s;z-index:100;
+}
+.tooltip:hover .tooltip-text{opacity:1}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:900px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .dash-grid{grid-template-columns:1fr}
+  .subject-grid{grid-template-columns:repeat(2,1fr)}
+  .att-summary-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- =========== LOGIN PAGE =========== -->
+<div class="page active" id="login-page">
+  <div class="login-bg-shapes">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+    <div class="grid-lines"></div>
+  </div>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="logo-title">Edu<span>Track</span></div>
+      <div class="logo-sub">COLLEGE ATTENDANCE MANAGEMENT SYSTEM</div>
+    </div>
+    <div class="login-tabs">
+      <button class="login-tab active" onclick="setLoginTab('student')"><i class="fa-solid fa-user-graduate"></i> Student</button>
+      <button class="login-tab" onclick="setLoginTab('teacher')"><i class="fa-solid fa-chalkboard-teacher"></i> Teacher</button>
+      <button class="login-tab" onclick="setLoginTab('admin')"><i class="fa-solid fa-shield-halved"></i> Admin</button>
+    </div>
+    <div class="login-error" id="login-error">Invalid credentials. Please try again.</div>
+    <div class="form-group">
+      <label class="form-label">Username / Email</label>
+      <div class="input-wrap">
+        <i class="fa-solid fa-user icon"></i>
+        <input class="form-input" id="login-user" type="text" placeholder="Enter your username" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <div class="input-wrap">
+        <i class="fa-solid fa-lock icon"></i>
+        <input class="form-input" id="login-pass" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+    </div>
+    <button class="login-btn" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i> &nbsp;Sign In</button>
+    <div class="login-hint">
+      Demo — Student: <span>s001 / pass</span> | Teacher: <span>t001 / pass</span> | Admin: <span>admin / admin</span>
+    </div>
+  </div>
+</div>
+
+<!-- =========== APP PAGE =========== -->
+<div class="page" id="app-page">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="sidebar-logo-text">Edu<span>Track</span></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="sidebar-avatar"></div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name"></div>
+          <div class="user-role" id="sidebar-role"></div>
+        </div>
+        <button class="logout-btn" onclick="logout()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
+    </div>
+  </aside>
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <span class="topbar-title" id="topbar-title">Dashboard</span>
+        <span class="topbar-sub" id="topbar-sub"></span>
+      </div>
+      <div class="topbar-actions">
+        <div id="topbar-date" style="font-size:12px;color:var(--text3)"></div>
+        <button class="icon-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+      </div>
+    </div>
+    <div class="content" id="main-content"></div>
+  </div>
+</div>
+
+<!-- =========== MODALS =========== -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box"></div>
+</div>
+
+<!-- =========== NOTIFICATION =========== -->
+<div class="notif" id="notif">
+  <div class="notif-icon" id="notif-icon"></div>
+  <span id="notif-msg"></span>
+</div>
+
+<script>
+// =================== DATA STORE ===================
+const DB = {
+  teachers:[
+    {id:'t001',name:'Dr. Anjali Sharma',dept:'Computer Science',email:'anjali@college.edu',phone:'9876543210',subjects:['CS101','CS201','CS301'],pass:'pass'},
+    {id:'t002',name:'Prof. Rahul Gupta',dept:'Mathematics',email:'rahul@college.edu',phone:'9876543211',subjects:['MA101','MA201'],pass:'pass'},
+    {id:'t003',name:'Dr. Priya Verma',dept:'Physics',email:'priya@college.edu',phone:'9876543212',subjects:['PH101'],pass:'pass'},
+  ],
+  students:[
+    {id:'s001',name:'Aarav Patel',roll:'22CS001',branch:'CSE',sem:5,email:'aarav@student.edu',pass:'pass',detained:false},
+    {id:'s002',name:'Sneha Mehta',roll:'22CS002',branch:'CSE',sem:5,email:'sneha@student.edu',pass:'pass',detained:false},
+    {id:'s003',name:'Rohan Singh',roll:'22CS003',branch:'CSE',sem:5,email:'rohan@student.edu',pass:'pass',detained:false},
+    {id:'s004',name:'Kavya Joshi',roll:'22CS004',branch:'CSE',sem:5,email:'kavya@student.edu',pass:'pass',detained:true},
+    {id:'s005',name:'Arjun Rao',roll:'22CS005',branch:'CSE',sem:5,email:'arjun@student.edu',pass:'pass',detained:false},
+    {id:'s006',name:'Divya Nair',roll:'22CS006',branch:'CSE',sem:5,email:'divya@student.edu',pass:'pass',detained:false},
+  ],
+  subjects:[
+    {id:'CS101',name:'Data Structures',teacher:'t001',branch:'CSE',sem:5,type:'lecture',credits:4},
+    {id:'CS201',name:'Database Systems',teacher:'t001',branch:'CSE',sem:5,type:'lecture',credits:4},
+    {id:'CS301',name:'OS Lab',teacher:'t001',branch:'CSE',sem:5,type:'lab',credits:2},
+    {id:'MA101',name:'Engineering Mathematics',teacher:'t002',branch:'CSE',sem:5,type:'lecture',credits:3},
+    {id:'MA201',name:'Numerical Methods',teacher:'t002',branch:'CSE',sem:5,type:'lecture',credits:3},
+    {id:'PH101',name:'Physics Lab',teacher:'t003',branch:'CSE',sem:5,type:'lab',credits:2},
+  ],
+  lectures:[
+    // {id, subjectId, teacherId, date, type:'lecture'|'lab', attendance:{studentId:'present'|'absent'}}
+  ],
+  admin:{id:'admin',name:'Admin',role:'admin',pass:'admin'},
+};
+
+// Seed some lectures
+(function seedLectures(){
+  const dates=['2025-07-01','2025-07-03','2025-07-05','2025-07-08','2025-07-10','2025-07-12','2025-07-15','2025-07-17','2025-07-19','2025-07-22'];
+  const subs=['CS101','CS201','MA101','MA201','PH101','CS301'];
+  let id=1;
+  subs.forEach(subId=>{
+    const sub=DB.subjects.find(s=>s.id===subId);
+    dates.slice(0,8).forEach(date=>{
+      const att={};
+      DB.students.forEach(st=>{
+        // give some variety
+        const r=Math.random();
+        if(st.id==='s004') att[st.id]=r<0.5?'absent':'present';
+        else att[st.id]=r<0.2?'absent':'present';
+      });
+      DB.lectures.push({id:'L'+id++,subjectId:subId,teacherId:sub.teacher,date,type:sub.type,attendance:att});
+    });
+  });
+})();
+
+// =================== STATE ===================
+let currentUser=null;
+let currentRole=null;
+let currentView=null;
+let loginTab='student';
+
+// =================== AUTH ===================
+function setLoginTab(tab){
+  loginTab=tab;
+  document.querySelectorAll('.login-tab').forEach((el,i)=>{
+    el.classList.toggle('active',['student','teacher','admin'][i]===tab);
+  });
+  document.getElementById('login-error').style.display='none';
+}
+
+function doLogin(){
+  const u=document.getElementById('login-user').value.trim();
+  const p=document.getElementById('login-pass').value.trim();
+  let user=null,role=null;
+  if(loginTab==='admin'){
+    if(u===DB.admin.id&&p===DB.admin.pass){user=DB.admin;role='admin';}
+  } else if(loginTab==='teacher'){
+    const t=DB.teachers.find(x=>x.id===u&&x.pass===p);
+    if(t){user=t;role='teacher';}
+  } else {
+    const s=DB.students.find(x=>x.id===u&&x.pass===p);
+    if(s){user=s;role='student';}
+  }
+  if(!user){
+    const err=document.getElementById('login-error');
+    err.style.display='block';
+    return;
+  }
+  currentUser=user;currentRole=role;
+  showApp();
+}
+
+function logout(){
+  currentUser=null;currentRole=null;currentView=null;
+  document.getElementById('login-page').classList.add('active');
+  document.getElementById('app-page').classList.remove('active');
+  document.getElementById('login-user').value='';
+  document.getElementById('login-pass').value='';
+  document.getElementById('login-error').style.display='none';
+}
+
+// =================== APP SHELL ===================
+function showApp(){
+  document.getElementById('login-page').classList.remove('active');
+  document.getElementById('app-page').classList.add('active');
+  buildSidebar();
+  setTopbarDate();
+  navigateTo('dashboard');
+}
+
+function setTopbarDate(){
+  const d=new Date();
+  document.getElementById('topbar-date').textContent=d.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+
+const NAVS={
+  admin:[
+    {section:'Overview',items:[{id:'dashboard',icon:'fa-gauge',label:'Dashboard'}]},
+    {section:'Management',items:[
+      {id:'manage-teachers',icon:'fa-chalkboard-teacher',label:'Teachers'},
+      {id:'manage-students',icon:'fa-user-graduate',label:'Students'},
+      {id:'manage-subjects',icon:'fa-book',label:'Subjects'},
+    ]},
+    {section:'Attendance',items:[
+      {id:'all-attendance',icon:'fa-calendar-check',label:'All Attendance'},
+      {id:'reports',icon:'fa-chart-bar',label:'Reports'},
+    ]},
+  ],
+  teacher:[
+    {section:'Overview',items:[{id:'dashboard',icon:'fa-gauge',label:'Dashboard'}]},
+    {section:'Teaching',items:[
+      {id:'my-subjects',icon:'fa-book',label:'My Subjects'},
+      {id:'mark-attendance',icon:'fa-calendar-check',label:'Mark Attendance'},
+      {id:'my-students',icon:'fa-users',label:'Students'},
+    ]},
+    {section:'Records',items:[
+      {id:'attendance-records',icon:'fa-table-list',label:'Attendance Records'},
+    ]},
+  ],
+  student:[
+    {section:'Overview',items:[{id:'dashboard',icon:'fa-gauge',label:'Dashboard'}]},
+    {section:'Attendance',items:[
+      {id:'my-attendance',icon:'fa-calendar-check',label:'My Attendance'},
+      {id:'subject-wise',icon:'fa-book',label:'Subject-wise'},
+    ]},
+    {section:'Info',items:[
+      {id:'my-profile',icon:'fa-id-card',label:'My Profile'},
+    ]},
+  ],
+};
+
+const AVATAR_COLORS=['#6366f1','#14b8a6','#f59e0b','#3b82f6','#ec4899','#22c55e'];
+function avatarColor(str){const n=str.split('').reduce((a,c)=>a+c.charCodeAt(0),0);return AVATAR_COLORS[n%AVATAR_COLORS.length];}
+function initials(name){return name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();}
+
+function buildSidebar(){
+  const nav=NAVS[currentRole];
+  let html='';
+  nav.forEach(sec=>{
+    html+=`<div class="nav-section"><div class="nav-section-title">${sec.section}</div>`;
+    sec.items.forEach(item=>{
+      html+=`<div class="nav-item" id="nav-${item.id}" onclick="navigateTo('${item.id}')"><i class="fa-solid ${item.icon}"></i>${item.label}</div>`;
+    });
+    html+='</div>';
+  });
+  document.getElementById('sidebar-nav').innerHTML=html;
+  // user card
+  const col=avatarColor(currentUser.name);
+  document.getElementById('sidebar-avatar').style.background=col;
+  document.getElementById('sidebar-avatar').textContent=initials(currentUser.name);
+  document.getElementById('sidebar-name').textContent=currentUser.name;
+  document.getElementById('sidebar-role').textContent=currentRole.charAt(0).toUpperCase()+currentRole.slice(1)+(currentUser.dept?` • ${currentUser.dept}`:'')+(currentUser.roll?` • ${currentUser.roll}`:'');
+}
+
+function navigateTo(view){
+  currentView=view;
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById('nav-'+view);
+  if(el)el.classList.add('active');
+  const titles={
+    dashboard:'Dashboard','manage-teachers':'Manage Teachers','manage-students':'Manage Students',
+    'manage-subjects':'Manage Subjects','all-attendance':'All Attendance','reports':'Reports',
+    'my-subjects':'My Subjects','mark-attendance':'Mark Attendance','my-students':'Students',
+    'attendance-records':'Attendance Records','my-attendance':'My Attendance','subject-wise':'Subject-wise Attendance',
+    'my-profile':'My Profile',
+  };
+  document.getElementById('topbar-title').textContent=titles[view]||view;
+  const subs={
+    dashboard:currentRole==='admin'?'Admin Panel':currentRole==='teacher'?`Welcome, ${currentUser.name}`:`Welcome back, ${currentUser.name}`,
+  };
+  document.getElementById('topbar-sub').textContent=subs[view]||'';
+  renderView(view);
+}
+
+function renderView(view){
+  const c=document.getElementById('main-content');
+  c.innerHTML='<div style="padding:40px;text-align:center;color:var(--text3)"><i class="fa-solid fa-spinner fa-spin" style="font-size:24px"></i></div>';
+  setTimeout(()=>{
+    if(currentRole==='admin') renderAdmin(view,c);
+    else if(currentRole==='teacher') renderTeacher(view,c);
+    else renderStudent(view,c);
+  },50);
+}
+
+// =================== HELPERS ===================
+function calcAttendance(studentId,subjectId){
+  const lecs=DB.lectures.filter(l=>l.subjectId===subjectId);
+  let total=0,got=0;
+  lecs.forEach(l=>{
+    const pts=l.type==='lab'?2:1;
+    total+=pts;
+    if(l.attendance[studentId]==='present') got+=pts;
+  });
+  return {total,got,pct:total>0?Math.round(got/total*100):0};
+}
+
+function calcOverallAttendance(studentId){
+  const subs=DB.subjects;
+  let total=0,got=0;
+  subs.forEach(s=>{
+    const a=calcAttendance(studentId,s.id);
+    total+=a.total;got+=a.got;
+  });
+  return {total,got,pct:total>0?Math.round(got/total*100):0};
+}
+
+function attBarHTML(pct,size=''){
+  const cls=pct>=75?'att-high':'att-low';
+  return `<div class="att-bar-wrap ${cls}">
+    <div class="att-bar${size?' '+size:''}"><div class="att-bar-fill" style="width:${pct}%"></div></div>
+    <span class="att-pct">${pct}%</span>
+  </div>`;
+}
+
+function subjIcon(type){
+  const icons={lecture:'fa-book-open',lab:'fa-flask'};
+  const colors={lecture:'rgba(59,130,246,0.15)',lab:'rgba(20,184,166,0.15)'};
+  const tc={lecture:'#60a5fa',lab:'#14b8a6'};
+  return `<div class="subj-icon" style="background:${colors[type]||colors.lecture};color:${tc[type]||tc.lecture}"><i class="fa-solid ${icons[type]||icons.lecture}"></i></div>`;
+}
+
+// =================== ADMIN VIEWS ===================
+function renderAdmin(view,c){
+  switch(view){
+    case 'dashboard': c.innerHTML=adminDashboard();break;
+    case 'manage-teachers': c.innerHTML=adminTeachers();break;
+    case 'manage-students': c.innerHTML=adminStudents();break;
+    case 'manage-subjects': c.innerHTML=adminSubjects();break;
+    case 'all-attendance': c.innerHTML=adminAllAttendance();break;
+    case 'reports': c.innerHTML=adminReports();break;
+    default: c.innerHTML=adminDashboard();
+  }
+}
+
+function adminDashboard(){
+  const totalLecs=DB.lectures.length;
+  const detainedCount=DB.students.filter(s=>s.detained).length;
+  const lowAtt=DB.students.filter(s=>calcOverallAttendance(s.id).pct<75).length;
+  return `
+  <div class="stats-grid">
+    <div class="stat-card" style="--card-accent:linear-gradient(90deg,#3b82f6,#6366f1)">
+      <div class="stat-icon" style="background:rgba(59,130,246,0.15);color:#60a5fa"><i class="fa-solid fa-chalkboard-teacher"></i></div>
+      <div class="stat-val">${DB.teachers.length}</div>
+      <div class="stat-label">Total Teachers</div>
+    </div>
+    <div class="stat-card" style="--card-accent:linear-gradient(90deg,#14b8a6,#22c55e)">
+      <div class="stat-icon" style="background:rgba(20,184,166,0.15);color:#14b8a6"><i class="fa-solid fa-user-graduate"></i></div>
+      <div class="stat-val">${DB.students.length}</div>
+      <div class="stat-label">Total Students</div>
+    </div>
+    <div class="stat-card" style="--card-accent:linear-gradient(90deg,#f59e0b,#ef4444)">
+      <div class="stat-icon" style="background:rgba(239,68,68,0.15);color:#f87171"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div class="stat-val">${lowAtt}</div>
+      <div class="stat-label">Low Attendance (&lt;75%)</div>
+    </div>
+    <div class="stat-card" style="--card-accent:linear-gradient(90deg,#6366f1,#ec4899)">
+      <div class="stat-icon" style="background:rgba(99,102,241,0.15);color:#a5b4fc"><i class="fa-solid fa-book"></i></div>
+      <div class="stat-val">${DB.subjects.length}</div>
+      <div class="stat-label">Total Subjects</div>
+    </div>
+  </div>
+  <div class="dash-grid">
+    <div class="chart-card">
+      <div class="chart-title">Attendance Overview</div>
+      ${adminDonutChart()}
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Subject-wise Avg Attendance</div>
+      ${adminBarChart()}
+    </div>
+  </div>
+  <div class="table-card">
+    <div class="table-header">
+      <div class="table-title"><i class="fa-solid fa-circle-exclamation" style="color:var(--red);margin-right:8px"></i>Students with Low Attendance</div>
+    </div>
+    <table>
+      <thead><tr><th>Student</th><th>Roll No</th><th>Attendance</th><th>Status</th></tr></thead>
+      <tbody>
+        ${DB.students.filter(s=>calcOverallAttendance(s.id).pct<75).map(s=>{
+          const a=calcOverallAttendance(s.id);
+          return `<tr>
+            <td><div class="flex items-center gap-8"><div class="avatar" style="background:${avatarColor(s.name)}">${initials(s.name)}</div>${s.name}</div></td>
+            <td>${s.roll}</td>
+            <td style="min-width:160px">${attBarHTML(a.pct)}</td>
+            <td>${s.detained?'<span class="detained-badge">DETAINED</span>':'<span class="badge badge-red">At Risk</span>'}</td>
+          </tr>`;
+        }).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--text3)">All students have ≥75% attendance 🎉</td></tr>'}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function adminDonutChart(){
+  const total=DB.students.length;
+  const safe=DB.students.filter(s=>calcOverallAttendance(s.id).pct>=75).length;
+  const risk=total-safe;
+  const r=54,cx=70,cy=70,circ=2*Math.PI*r;
+  const safeArc=circ*(safe/total);
+  const riskArc=circ*(risk/total);
+  return `<div class="donut-wrap">
+    <svg class="donut-svg" width="140" height="140" viewBox="0 0 140 140">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border)" stroke-width="14"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--green)" stroke-width="14"
+        stroke-dasharray="${safeArc} ${circ}" stroke-dashoffset="${circ/4}" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--red)" stroke-width="14"
+        stroke-dasharray="${riskArc} ${circ}" stroke-dashoffset="${circ/4-safeArc}" stroke-linecap="round" opacity="0.8"/>
+      <text x="${cx}" y="${cy-6}" text-anchor="middle" fill="var(--text)" font-family="Syne" font-size="22" font-weight="800">${total}</text>
+      <text x="${cx}" y="${cy+14}" text-anchor="middle" fill="var(--text3)" font-family="DM Sans" font-size="10">Students</text>
+    </svg>
+    <div class="donut-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>≥75% Attendance<span class="legend-val">${safe}</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>&lt;75% Attendance<span class="legend-val">${risk}</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--yellow)"></div>Detained<span class="legend-val">${DB.students.filter(s=>s.detained).length}</span></div>
+    </div>
+  </div>`;
+}
+
+function adminBarChart(){
+  const colors=['#3b82f6','#14b8a6','#6366f1','#f59e0b','#ec4899','#22c55e'];
+  return `<div class="bar-chart">
+    ${DB.subjects.map((sub,i)=>{
+      const avgs=DB.students.map(s=>calcAttendance(s.id,sub.id).pct);
+      const avg=avgs.length?Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length):0;
+      return `<div class="bar-row">
+        <div class="bar-label">${sub.id}</div>
+        <div class="bar-outer"><div class="bar-inner" style="width:${avg}%;background:${colors[i%colors.length]}"></div></div>
+        <div class="bar-num">${avg}%</div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function adminTeachers(){
+  return `<div class="table-card">
+    <div class="table-header">
+      <div class="table-title">All Teachers <span class="pill">${DB.teachers.length}</span></div>
+      <div class="table-actions">
+        <button class="btn btn-primary btn-sm" onclick="openAddTeacher()"><i class="fa-solid fa-plus"></i> Add Teacher</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Teacher</th><th>ID</th><th>Department</th><th>Email</th><th>Subjects</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${DB.teachers.map(t=>`<tr>
+          <td><div class="flex items-center gap-8"><div class="avatar" style="background:${avatarColor(t.name)}">${initials(t.name)}</div>${t.name}</div></td>
+          <td><span class="badge badge-blue">${t.id}</span></td>
+          <td>${t.dept}</td>
+          <td style="color:var(--text3)">${t.email}</td>
+          <td>${t.subjects.map(s=>`<span class="pill" style="margin-right:4px">${s}</span>`).join('')}</td>
+          <td>
+            <button class="btn btn-ghost btn-sm" style="margin-right:4px" onclick="openEditTeacher('${t.id}')"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="removeTeacher('${t.id}')"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function adminStudents(){
+  return `<div class="table-card">
+    <div class="table-header">
+      <div class="table-title">All Students <span class="pill">${DB.students.length}</span></div>
+      <div class="table-actions">
+        <button class="btn btn-primary btn-sm" onclick="openAddStudent()"><i class="fa-solid fa-plus"></i> Add Student</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Student</th><th>Roll No</th><th>Branch / Sem</th><th>Email</th><th>Overall Att.</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${DB.students.map(s=>{
+          const a=calcOverallAttendance(s.id);
+          return `<tr>
+            <td><div class="flex items-center gap-8"><div class="avatar" style="background:${avatarColor(s.name)}">${initials(s.name)}</div>${s.name}</div></td>
+            <td>${s.roll}</td>
+            <td>${s.branch} / Sem ${s.sem}</td>
+            <td style="color:var(--text3)">${s.email}</td>
+            <td style="min-width:150px">${attBarHTML(a.pct)}</td>
+            <td>${s.detained?'<span class="detained-badge">DETAINED</span>':a.pct<75?'<span class="badge badge-red">At Risk</span>':'<span class="badge badge-green">Regular</span>'}</td>
+            <td>
+              <button class="btn btn-ghost btn-sm" style="margin-right:4px" onclick="openEditStudent('${s.id}')"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="removeStudent('${s.id}')"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function adminSubjects(){
+  return `<div class="table-card">
+    <div class="table-header">
+      <div class="table-title">All Subjects <span class="pill">${DB.subjects.length}</span></div>
+      <div class="table-actions">
+        <button class="btn btn-primary btn-sm" onclick="openAddSubject()"><i class="fa-solid fa-plus"></i> Add Subject</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Subject</th><th>Code</th><th>Teacher</th><th>Branch / Sem</th><th>Type</th><th>Credits</th><th>Actions</th></tr></thead>
+      <tbody>
+        ${DB.subjects.map(sub=>{
+          const t=DB.teachers.find(t=>t.id===sub.teacher);
+          return `<tr>
+            <td><b style="color:var(--text)">${sub.name}</b></td>
+            <td><span class="badge badge-blue">${sub.id}</span></td>
+            <td>${t?t.name:'—'}</td>
+            <td>${sub.branch} / Sem ${sub.sem}</td>
+            <td>${sub.type==='lab'?'<span class="badge badge-teal"><i class="fa-solid fa-flask"></i> Lab</span>':'<span class="badge badge-blue"><i class="fa-solid fa-book-open"></i> Lecture</span>'}</td>
+            <td>${sub.credits}</td>
+            <td>
+              <button class="btn btn-danger btn-sm" onclick="removeSubject('${sub.id}')"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function adminAllAttendance(){
+  return `<div class="table-card">
+    <div class="table-header">
+      <div class="table-title">All Student Attendance</div>
+    </div>
+    <table>
+      <thead><tr><th>Student</th><th>Roll No</th>${DB.subjects.map(s=>`<th>${s.id}</th>`).join('')}<th>Overall</th><th>Status</th></tr></thead>
+      <tbody>
+        ${DB.students.map(s=>{
+          const overall=calcOverallAttendance(s.id);
+          return `<tr>
+            <td><div class="flex items-center gap-8"><div class="avatar" style="background:${avatarColor(s.name)}">${initials(s.name)}</div>${s.name}</div></td>
+            <td>${s.roll}</td>
+            ${DB.subjects.map(sub=>{
+              const a=calcAttendance(s.id,sub.id);
+              const cls=a.pct>=75?'color:var(--green)':'color:var(--red)';
+              return `<td style="${cls};font-weight:600">${a.pct}%</td>`;
+            }).join('')}
+            <td style="min-width:150px">${attBarHTML(overall.pct)}</td>
+            <td>${s.detained?'<span class="detained-badge">DETAINED</span>':overall.pct>=75?'<span class="badge badge-green">OK</span>':'<span class="badge badge-red">Low</span>'}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function adminReports(){
+  const lects=DB.lectures.filter(l=>l.type==='lecture').length;
+  const labs=DB.lectures.filter(l=>l.type==='lab').length;
+  return `
+  <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat-card" style="--card-accent:linear-gradient(90deg,#3b82f6,#6366f1)">
+      <div class="stat-icon" style="background:rgba(59,130,246,0.15);color:#60a5fa"><i class="fa-solid fa-book-open"></i></div>
+      <div class="stat-val">${lects}</div>
+      <div class="stat-label">Total Lectures Conducted</div>
+    </div>
+    <div class="stat-card" style="--card-accent:linear-gradient(90deg,#14b8a6,#22c55e)">
+      <div class="stat-icon" style="background:rgba(20,184,166,0.15);color:#14b8a6"><i class="fa-solid fa-flask"></i></div>
+      <div class="stat-val">${labs}</div>
+      <div class="stat-label">Total Labs Conducted</div>
+    </div>
+    <div class="stat-card" style="--card-accent:linear-gradient(90deg,#f59e0b,#ef4444)">
+      <div class="stat-icon" style="background:rgba(239,68,68,0.15);color:#f87171"><i class="fa-solid fa-ban"></i></div>
+      <div class="stat-val">${DB.students.filter(s=>s.detained).length}</div>
+      <div class="stat-label">Detained Students</div>
+    </div>
+  </div>
+  <div class="table-card">
+    <div class="table-header"><div class="table-title">Subject-wise Report</div></div>
+    <table>
+      <thead><tr><th>Subject</th><th>Type</th><th>Classes Held</th><th>Avg Attendance</th><th>Students &lt;75%</th></tr></thead>
+      <tbody>
+        ${DB.subjects.map(sub=>{
+          const lecs=DB.lectures.filter(l=>l.subjectId===sub.id).length;
+          const avgs=DB.students.map(s=>calcAttendance(s.id,sub.id).pct);
+          const avg=avgs.length?Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length):0;
+          const low=DB.students.filter(s=>calcAttendance(s.id,sub.id).pct<75).length;
+          return `<tr>
+            <td><b style="color:var(--text)">${sub.name}</b> <span class="badge badge-blue" style="margin-left:6px">${sub.id}</span></td>
+            <td>${sub.type==='lab'?'<span class="badge badge-teal">Lab</span>':'<span class="badge badge-blue">Lecture</span>'}</td>
+            <td>${lecs}</td>
+            <td style="min-width:150px">${attBarHTML(avg)}</td>
+            <td style="color:${low>0?'var(--red)':'var(--green)'};font-weight:600">${low}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+// =================== TEACHER VIEWS ===================
+function renderTeacher(view,c){
+  switch(view){
+    case 'dashboard': c.innerHTML=teacherDashboard();break;
+    case 'my-subjects': c.innerHTML=teacherSubjects();break;
+    case 'mark-attendance': c.innerHTML=teacherMarkAttendance();break;
+    case 'my-students': c.innerHTML=teacherStudents();break;
+    case 'attendance-records': c.innerHTML=teacherAttRecords();break;
+    default: c.innerHTML=teacherDashboard();
+  }
+}
+
+function teacherDashboard(){
+  const mySubs=DB.subjects.filter(s=>s.teacher===currentUser.id);
+  const myLecs=DB.lectures.filter(l=>l.teacherId===currentUser.id);
+  const lowCount=DB.students.filter(s=>{
+    return mySubs.some(sub=>calcAttendance(s.id,sub.id).pct<75);
+  }).length;
+  return `
+  <div class="stats-grid">
+    <div class="stat-card" style="--card-accent:linear-gradient(90deg,#3b82f6,#6366f1)">
+      <div class="stat-icon" style="background:rgba(59,130,246,0.15);color:#60a5fa"><i class="fa-solid fa-book"></i></div>
+      <div class="stat-val">${mySubs.length}</div>
+      <div class="stat-label">My Subjects</div>
+    </div>
+    <div class="stat-card" style="--card-accent:linear-gradient(90deg,#14b8a6,#22c55e)">
+      <div class="stat-icon" style="background:rgba(20,184,166,0.15);color:#14b8a6"><i class="fa-solid fa-users"></i></div>
+      <div class="stat-val">${DB.students.length}</div>
+      <div class="stat-label">Total Students</div>
+    </div>
+    <div class="stat-card" style="--card-accent:linear-gradient(90deg,#f59e0b,#ef4444)">
+      <div class="stat-icon" style="background:rgba(239,68,68,0.15);color:#f87171"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div class="stat-val">${lowCount}</div>
+      <div class="stat-label">Low Attendance Students</div>
+    </div>
+    <div class="stat-card" style="--card-accent:linear-gradient(90deg,#6366f1,#ec4899)">
+      <div class="stat-icon" style="background:rgba(99,102,241,0.15);color:#a5b4fc"><i class="fa-solid fa-calendar-check"></i></div>
+      <div class="stat-val">${myLecs.length}</div>
+      <div class="stat-label">Classes Conducted</div>
+    </div>
+  </div>
+  <div class="page-section">
+    <div class="section-head"><div class="section-title">My Subjects</div><button class="btn btn-primary btn-sm" onclick="navigateTo('mark-attendance')"><i class="fa-solid fa-plus"></i> Mark Attendance</button></div>
+    <div class="subject-grid">
+      ${mySubs.map(sub=>`
+        <div class="subject-card" onclick="navigateTo('mark-attendance')">
+          ${subjIcon(sub.type)}
+          <div class="subj-name">${sub.name}</div>
+          <div class="subj-teacher">${sub.id} &nbsp;|&nbsp; ${sub.branch} Sem ${sub.sem}</div>
+          <div class="subj-type" style="color:${sub.type==='lab'?'var(--teal)':'var(--accent2)'}">${sub.type.toUpperCase()} &nbsp;•&nbsp; ${sub.type==='lab'?'2 pts/class':'1 pt/class'}</div>
+        </div>
+      `).join('')}
+    </div>
+  </div>
+  <div class="table-card">
+    <div class="table-header"><div class="table-title">Student Attendance Overview</div></div>
+    <table>
+      <thead><tr><th>Student</th><th>Roll No</th>${mySubs.map(s=>`<th>${s.id}</th>`).join('')}<th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        ${DB.students.map(s=>`<tr>
+          <td><div class="flex items-center gap-8"><div class="avatar" style="background:${avatarColor(s.name)}">${initials(s.name)}</div>${s.name}</div></td>
+          <td>${s.roll}</td>
+          ${mySubs.map(sub=>{
+            const a=calcAttendance(s.id,sub.id);
+            const cls=a.pct>=75?'color:var(--green)':'color:var(--red)';
+            return `<td style="${cls};font-weight:600">${a.pct}%</td>`;
+          }).join('')}
+          <td>${s.detained?'<span class="detained-badge">DETAINED</span>':mySubs.some(sub=>calcAttendance(s.id,sub.id).pct<75)?'<span class="badge badge-red">At Risk</span>':'<span class="badge badge-green">Regular</span>'}</td>
+          <td>${!s.detained?`<button class="btn btn-warn btn-sm" onclick="detainStudent('${s.id}')"><i class="fa-solid fa-ban"></i> Detain</button>`:`<button class="btn btn-ghost btn-sm" onclick="undetainStudent('${s.id}')"><i class="fa-solid fa-check"></i> Remove</button>`}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function teacherSubjects(){
+  const mySubs=DB.subjects.filter(s=>s.teacher===currentUser.id);
+  return `<div class="subject-grid" style="margin-bottom:24px">
+    ${mySubs.map(sub=>`
+      <div class="subject-card">
+        ${subjIcon(sub.type)}
+        <div class="subj-name">${sub.name}</div>
+        <div class="subj-teacher">${sub.id} &nbsp;|&nbsp; ${sub.branch} Sem ${sub.sem}</div>
+        <div class="subj-type" style="color:${sub.type==='lab'?'var(--teal)':'var(--accent2)'}; margin-bottom:14px">${sub.type.toUpperCase()} — ${sub.credits} Credits — ${sub.type==='lab'?'2 pts/class':'1 pt/class'}</div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:8px">AVG ATTENDANCE</div>
+        ${(()=>{
+          const avgs=DB.students.map(s=>calcAttendance(s.id,sub.id).pct);
+          const avg=avgs.length?Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length):0;
+          return attBarHTML(avg);
+        })()}
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+function teacherMarkAttendance(){
+  const mySubs=DB.subjects.filter(s=>s.teacher===currentUser.id);
+  const today=new Date().toISOString().slice(0,10);
+  return `<div class="table-card">
+    <div class="table-header"><div class="table-title">Mark Attendance</div></div>
+    <div style="padding:20px">
+      <div class="form-row" style="margin-bottom:18px">
+        <div class="form-group2">
+          <label class="form-label2">Select Subject</label>
+          <select class="form-control" id="att-subject" onchange="renderAttStudents()">
+            ${mySubs.map(s=>`<option value="${s.id}">${s.name} (${s.id}) — ${s.type==='lab'?'Lab [2pts]':'Lecture [1pt]'}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group2">
+          <label class="form-label2">Date</label>
+          <input class="form-control" id="att-date" type="date" value="${today}">
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Students <span class="pill">${DB.students.length}</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-teal btn-sm" onclick="markAll('present')"><i class="fa-solid fa-check"></i> All Present</button>
+          <button class="btn btn-danger btn-sm" onclick="markAll('absent')"><i class="fa-solid fa-xmark"></i> All Absent</button>
+        </div>
+      </div>
+      <div class="student-att-list" id="att-student-list">
+        ${DB.students.map(s=>`
+          <div class="student-att-row" id="att-row-${s.id}">
+            <div class="avatar" style="background:${avatarColor(s.name)}">${initials(s.name)}</div>
+            <div class="stu-att-info">
+              <div class="stu-att-name">${s.name} ${s.detained?'<span class="detained-badge">DETAINED</span>':''}</div>
+              <div class="stu-att-id">${s.roll}</div>
+            </div>
+            <div class="att-toggle">
+              <button class="att-btn" id="btn-p-${s.id}" onclick="setAtt('${s.id}','present')">✓ Present</button>
+              <button class="att-btn" id="btn-a-${s.id}" onclick="setAtt('${s.id}','absent')">✗ Absent</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="margin-top:18px;display:flex;justify-content:flex-end;gap:10px">
+        <button class="btn btn-ghost" onclick="navigateTo('attendance-records')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitAttendance()"><i class="fa-solid fa-save"></i> Save Attendance</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+let attState={};
+function setAtt(sid,status){
+  attState[sid]=status;
+  const row=document.getElementById('att-row-'+sid);
+  const bp=document.getElementById('btn-p-'+sid);
+  const ba=document.getElementById('btn-a-'+sid);
+  row.className='student-att-row '+(status==='present'?'present':'absent');
+  bp.className='att-btn'+(status==='present'?' sel-present':'');
+  ba.className='att-btn'+(status==='absent'?' sel-absent':'');
+}
+function markAll(status){DB.students.forEach(s=>setAtt(s.id,status));}
+function renderAttStudents(){}
+
+function submitAttendance(){
+  const subId=document.getElementById('att-subject').value;
+  const date=document.getElementById('att-date').value;
+  if(!date){showNotif('error','Please select a date');return;}
+  const sub=DB.subjects.find(s=>s.id===subId);
+  const lec={id:'L'+(DB.lectures.length+1),subjectId:subId,teacherId:currentUser.id,date,type:sub.type,attendance:{...attState}};
+  // fill missing as absent
+  DB.students.forEach(s=>{if(!lec.attendance[s.id])lec.attendance[s.id]='absent';});
+  DB.lectures.push(lec);
+  attState={};
+  showNotif('success',`Attendance saved for ${sub.name}`);
+  navigateTo('attendance-records');
+}
+
+function teacherStudents(){
+  const mySubs=DB.subjects.filter(s=>s.teacher===currentUser.id);
+  return `<div class="table-card">
+    <div class="table-header"><div class="table-title">All Students</div></div>
+    <table>
+      <thead><tr><th>Student</th><th>Roll No</th>${mySubs.map(s=>`<th>${s.id}</th>`).join('')}<th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        ${DB.students.map(s=>`<tr>
+          <td><div class="flex items-center gap-8"><div class="avatar" style="background:${avatarColor(s.name)}">${initials(s.name)}</div>${s.name}</div></td>
+          <td>${s.roll}</td>
+          ${mySubs.map(sub=>{
+            const a=calcAttendance(s.id,sub.id);
+            const cls=a.pct>=75?'color:var(--green)':'color:var(--red)';
+            return `<td style="${cls};font-weight:600">${a.pct}%</td>`;
+          }).join('')}
+          <td>${s.detained?'<span class="detained-badge">DETAINED</span>':mySubs.some(sub=>calcAttendance(s.id,sub.id).pct<75)?'<span class="badge badge-red">At Risk</span>':'<span class="badge badge-green">Regular</span>'}</td>
+          <td>${!s.detained?`<button class="btn btn-warn btn-sm" onclick="detainStudent('${s.id}')"><i class="fa-solid fa-ban"></i> Detain</button>`:`<button class="btn btn-ghost btn-sm" onclick="undetainStudent('${s.id}')">Remove Detention</button>`}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function teacherAttRecords(){
+  const myLecs=DB.lectures.filter(l=>l.teacherId===currentUser.id).slice().reverse();
+  return `<div class="table-card">
+    <div class="table-header">
+      <div class="table-title">Attendance Records <span class="pill">${myLecs.length}</span></div>
+      <button class="btn btn-primary btn-sm" onclick="navigateTo('mark-attendance')"><i class="fa-solid fa-plus"></i> New</button>
+    </div>
+    <table>
+      <thead><tr><th>Subject</th><th>Date</th><th>Type</th><th>Present</th><th>Absent</th><th>Details</th></tr></thead>
+      <tbody>
+        ${myLecs.length?myLecs.map(lec=>{
+          const sub=DB.subjects.find(s=>s.id===lec.subjectId);
+          const present=Object.values(lec.attendance).filter(v=>v==='present').length;
+          const absent=Object.values(lec.attendance).filter(v=>v==='absent').length;
+          return `<tr>
+            <td><b style="color:var(--text)">${sub?sub.name:'—'}</b> <span class="badge badge-blue" style="margin-left:4px">${lec.subjectId}</span></td>
+            <td>${lec.date}</td>
+            <td>${lec.type==='lab'?'<span class="badge badge-teal">Lab</span>':'<span class="badge badge-blue">Lecture</span>'}</td>
+            <td style="color:var(--green);font-weight:600">${present}</td>
+            <td style="color:${absent?'var(--red)':'var(--text3)'};font-weight:600">${absent}</td>
+            <td><button class="btn btn-ghost btn-sm" onclick="openLecDetails('${lec.id}')"><i class="fa-solid fa-eye"></i></button></td>
+          </tr>`;
+        }).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--text3)">No records yet</td></tr>'}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+// =================== STUDENT VIEWS ===================
+function renderStudent(view,c){
+  switch(view){
+    case 'dashboard': c.innerHTML=studentDashboard();break;
+    case 'my-attendance': c.innerHTML=studentAttendance();break;
+    case 'subject-wise': c.innerHTML=studentSubjectWise();break;
+    case 'my-profile': c.innerHTML=studentProfile();break;
+    default: c.innerHTML=studentDashboard();
+  }
+}
+
+function studentDashboard(){
+  const overall=calcOverallAttendance(currentUser.id);
+  const subs=DB.subjects;
+  const low=subs.filter(s=>calcAttendance(currentUser.id,s.id).pct<75).length;
+  const totalLecs=DB.lectures.filter(l=>DB.subjects.some(s=>s.id===l.subjectId)).length;
+  return `
+  <div class="att-summary-grid">
+    <div class="att-sum-card ${overall.pct>=75?'safe':'critical'}">
+      <div class="att-sum-val">${overall.pct}%</div>
+      <div class="att-sum-label">OVERALL ATTENDANCE</div>
+      <div style="margin-top:10px">${attBarHTML(overall.pct)}</div>
+    </div>
+    <div class="att-sum-card neutral">
+      <div class="att-sum-val">${overall.got}</div>
+      <div class="att-sum-label">CLASSES ATTENDED</div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text3)">out of ${overall.total} total points</div>
+    </div>
+    <div class="att-sum-card ${low>0?'critical':'safe'}">
+      <div class="att-sum-val">${low}</div>
+      <div class="att-sum-label">SUBJECTS AT RISK</div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text3)">${subs.length-low} subjects ≥ 75%</div>
+    </div>
+  </div>
+  ${currentUser.detained?`<div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:12px">
+    <i class="fa-solid fa-ban" style="font-size:20px;color:var(--red)"></i>
+    <div><div style="font-weight:700;color:var(--red)">You have been DETAINED</div><div style="font-size:12px;color:var(--text3);margin-top:3px">Please contact your teacher or admin for more information.</div></div>
+  </div>`:''}
+  <div class="page-section">
+    <div class="section-head"><div class="section-title">Subject-wise Attendance</div></div>
+    <div class="table-card">
+      <table>
+        <thead><tr><th>Subject</th><th>Type</th><th>Classes</th><th>Attended</th><th>Points</th><th>Attendance</th></tr></thead>
+        <tbody>
+          ${subs.map(sub=>{
+            const a=calcAttendance(currentUser.id,sub.id);
+            const lecs=DB.lectures.filter(l=>l.subjectId===sub.id);
+            const attended=lecs.filter(l=>l.attendance[currentUser.id]==='present').length;
+            return `<tr>
+              <td><b style="color:var(--text)">${sub.name}</b> <span class="badge badge-blue" style="margin-left:4px">${sub.id}</span></td>
+              <td>${sub.type==='lab'?'<span class="badge badge-teal">Lab</span>':'<span class="badge badge-blue">Lecture</span>'}</td>
+              <td>${lecs.length}</td>
+              <td>${attended}</td>
+              <td>${a.got} / ${a.total}</td>
+              <td style="min-width:160px">${attBarHTML(a.pct)}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function studentAttendance(){
+  const overall=calcOverallAttendance(currentUser.id);
+  const lecs=DB.lectures.filter(l=>DB.subjects.some(s=>s.id===l.subjectId)).slice().reverse();
+  return `
+  <div class="att-summary-grid">
+    <div class="att-sum-card ${overall.pct>=75?'safe':'critical'}">
+      <div class="att-sum-val">${overall.pct}%</div>
+      <div class="att-sum-label">OVERALL</div>
+    </div>
+    <div class="att-sum-card neutral">
+      <div class="att-sum-val">${overall.got}</div>
+      <div class="att-sum-label">POINTS EARNED</div>
+    </div>
+    <div class="att-sum-card neutral">
+      <div class="att-sum-val">${overall.total}</div>
+      <div class="att-sum-label">TOTAL POINTS</div>
+    </div>
+  </div>
+  <div class="table-card">
+    <div class="table-header"><div class="table-title">Attendance Log</div></div>
+    <table>
+      <thead><tr><th>Date</th><th>Subject</th><th>Type</th><th>Points</th><th>Status</th></tr></thead>
+      <tbody>
+        ${lecs.map(lec=>{
+          const sub=DB.subjects.find(s=>s.id===lec.subjectId);
+          const status=lec.attendance[currentUser.id]||'—';
+          const pts=lec.type==='lab'?2:1;
+          return `<tr>
+            <td>${lec.date}</td>
+            <td>${sub?sub.name:'—'}</td>
+            <td>${lec.type==='lab'?'<span class="badge badge-teal">Lab</span>':'<span class="badge badge-blue">Lecture</span>'}</td>
+            <td style="font-weight:600;color:${status==='present'?'var(--green)':'var(--text3)'}">${status==='present'?pts:0} / ${pts}</td>
+            <td>${status==='present'?'<span class="badge badge-green"><i class="fa-solid fa-check"></i> Present</span>':'<span class="badge badge-red"><i class="fa-solid fa-xmark"></i> Absent</span>'}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function studentSubjectWise(){
+  const subs=DB.subjects;
+  return `<div class="subject-grid" style="margin-bottom:24px">
+    ${subs.map(sub=>{
+      const a=calcAttendance(currentUser.id,sub.id);
+      const lecs=DB.lectures.filter(l=>l.subjectId===sub.id);
+      const attended=lecs.filter(l=>l.attendance[currentUser.id]==='present').length;
+      const t=DB.teachers.find(t=>t.id===sub.teacher);
+      return `<div class="subject-card">
+        ${subjIcon(sub.type)}
+        <div class="subj-name">${sub.name}</div>
+        <div class="subj-teacher">${t?t.name:'—'} &nbsp;|&nbsp; ${sub.id}</div>
+        <div style="margin:12px 0">${attBarHTML(a.pct)}</div>
+        <div style="font-size:11px;color:var(--text3)">Attended ${attended}/${lecs.length} classes &nbsp;|&nbsp; ${a.got}/${a.total} pts</div>
+        ${a.pct<75?`<div style="margin-top:10px;font-size:11px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:6px;padding:6px 10px;color:var(--red)">⚠ Need ${Math.ceil((0.75*a.total-a.got)/(sub.type==='lab'?2:1))} more class${sub.type==='lab'?' labs':''} to reach 75%</div>`:'<div style="margin-top:10px;font-size:11px;color:var(--green)">✓ Attendance is satisfactory</div>'}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function studentProfile(){
+  const overall=calcOverallAttendance(currentUser.id);
+  return `<div style="display:grid;grid-template-columns:300px 1fr;gap:20px">
+    <div class="chart-card" style="text-align:center">
+      <div class="avatar" style="width:72px;height:72px;border-radius:18px;font-size:26px;margin:0 auto 16px;background:${avatarColor(currentUser.name)}">${initials(currentUser.name)}</div>
+      <div style="font-family:Syne;font-size:18px;font-weight:800;color:var(--text);margin-bottom:4px">${currentUser.name}</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:16px">${currentUser.roll}</div>
+      ${currentUser.detained?'<span class="detained-badge">DETAINED</span>':'<span class="badge badge-green">Regular Student</span>'}
+      <div style="margin-top:20px;text-align:left">
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text3)">Branch</span><span style="color:var(--text)">${currentUser.branch}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text3)">Semester</span><span style="color:var(--text)">${currentUser.sem}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text3)">Email</span><span style="color:var(--text)">${currentUser.email}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:13px"><span style="color:var(--text3)">Student ID</span><span style="color:var(--text)">${currentUser.id}</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="chart-card" style="margin-bottom:16px">
+        <div class="chart-title">Overall Attendance</div>
+        <div style="display:flex;align-items:center;gap:24px">
+          <svg width="100" height="100" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--border)" stroke-width="10"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="${overall.pct>=75?'var(--green)':'var(--red)'}" stroke-width="10"
+              stroke-dasharray="${2*Math.PI*40*overall.pct/100} ${2*Math.PI*40}" stroke-dashoffset="${2*Math.PI*40/4}" stroke-linecap="round"/>
+            <text x="50" y="46" text-anchor="middle" fill="var(--text)" font-family="Syne" font-size="18" font-weight="800">${overall.pct}%</text>
+            <text x="50" y="62" text-anchor="middle" fill="var(--text3)" font-family="DM Sans" font-size="9">Overall</text>
+          </svg>
+          <div>
+            <div style="font-size:13px;color:var(--text2);margin-bottom:6px">Total Points Earned: <b style="color:var(--text)">${overall.got}</b></div>
+            <div style="font-size:13px;color:var(--text2);margin-bottom:6px">Total Points Possible: <b style="color:var(--text)">${overall.total}</b></div>
+            <div style="font-size:13px;color:var(--text2)">Status: <b style="color:${overall.pct>=75?'var(--green)':'var(--red)'}">${overall.pct>=75?'Satisfactory':'Insufficient'}</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-header"><div class="table-title">Subject Summary</div></div>
+        <table>
+          <thead><tr><th>Subject</th><th>Type</th><th>Attendance</th></tr></thead>
+          <tbody>
+            ${DB.subjects.map(sub=>{
+              const a=calcAttendance(currentUser.id,sub.id);
+              return `<tr>
+                <td><b style="color:var(--text)">${sub.name}</b></td>
+                <td>${sub.type==='lab'?'<span class="badge badge-teal">Lab</span>':'<span class="badge badge-blue">Lecture</span>'}</td>
+                <td style="min-width:160px">${attBarHTML(a.pct)}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+}
+
+// =================== MODALS ===================
+function openModal(html){
+  document.getElementById('modal-box').innerHTML=html;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('modal-overlay'))return;
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+function closeModalDirect(){document.getElementById('modal-overlay').classList.remove('open');}
+
+function openAddTeacher(){
+  openModal(`
+    <div class="modal-head"><div class="modal-title"><i class="fa-solid fa-chalkboard-teacher" style="color:var(--accent2);margin-right:8px"></i>Add Teacher</div><button class="modal-close" onclick="closeModalDirect()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group2"><label class="form-label2">Full Name</label><input class="form-control" id="nt-name" placeholder="Dr. John Doe"></div>
+        <div class="form-group2"><label class="form-label2">Teacher ID</label><input class="form-control" id="nt-id" placeholder="t004"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group2"><label class="form-label2">Department</label><input class="form-control" id="nt-dept" placeholder="Computer Science"></div>
+        <div class="form-group2"><label class="form-label2">Phone</label><input class="form-control" id="nt-phone" placeholder="9876543210"></div>
+      </div>
+      <div class="form-group2"><label class="form-label2">Email</label><input class="form-control" id="nt-email" placeholder="teacher@college.edu"></div>
+      <div class="form-group2"><label class="form-label2">Password</label><input class="form-control" id="nt-pass" type="password" value="pass"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModalDirect()">Cancel</button><button class="btn btn-primary" onclick="saveNewTeacher()">Add Teacher</button></div>
+  `);
+}
+
+function saveNewTeacher(){
+  const id=document.getElementById('nt-id').value.trim();
+  const name=document.getElementById('nt-name').value.trim();
+  const dept=document.getElementById('nt-dept').value.trim();
+  const email=document.getElementById('nt-email').value.trim();
+  const phone=document.getElementById('nt-phone').value.trim();
+  const pass=document.getElementById('nt-pass').value.trim();
+  if(!id||!name){showNotif('error','ID and Name required');return;}
+  if(DB.teachers.find(t=>t.id===id)){showNotif('error','Teacher ID already exists');return;}
+  DB.teachers.push({id,name,dept,email,phone,subjects:[],pass});
+  closeModalDirect();showNotif('success','Teacher added successfully');
+  navigateTo('manage-teachers');
+}
+
+function openEditTeacher(id){
+  const t=DB.teachers.find(x=>x.id===id);
+  openModal(`
+    <div class="modal-head"><div class="modal-title">Edit Teacher</div><button class="modal-close" onclick="closeModalDirect()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group2"><label class="form-label2">Full Name</label><input class="form-control" id="et-name" value="${t.name}"></div>
+        <div class="form-group2"><label class="form-label2">Department</label><input class="form-control" id="et-dept" value="${t.dept}"></div>
+      </div>
+      <div class="form-group2"><label class="form-label2">Email</label><input class="form-control" id="et-email" value="${t.email}"></div>
+      <div class="form-group2"><label class="form-label2">Phone</label><input class="form-control" id="et-phone" value="${t.phone}"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModalDirect()">Cancel</button><button class="btn btn-primary" onclick="saveEditTeacher('${id}')">Save Changes</button></div>
+  `);
+}
+
+function saveEditTeacher(id){
+  const t=DB.teachers.find(x=>x.id===id);
+  t.name=document.getElementById('et-name').value.trim();
+  t.dept=document.getElementById('et-dept').value.trim();
+  t.email=document.getElementById('et-email').value.trim();
+  t.phone=document.getElementById('et-phone').value.trim();
+  closeModalDirect();showNotif('success','Teacher updated');navigateTo('manage-teachers');
+}
+
+function removeTeacher(id){
+  if(!confirm('Remove this teacher?'))return;
+  const i=DB.teachers.findIndex(t=>t.id===id);
+  DB.teachers.splice(i,1);
+  showNotif('success','Teacher removed');navigateTo('manage-teachers');
+}
+
+function openAddStudent(){
+  openModal(`
+    <div class="modal-head"><div class="modal-title"><i class="fa-solid fa-user-graduate" style="color:var(--teal);margin-right:8px"></i>Add Student</div><button class="modal-close" onclick="closeModalDirect()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group2"><label class="form-label2">Full Name</label><input class="form-control" id="ns-name" placeholder="Student Name"></div>
+        <div class="form-group2"><label class="form-label2">Student ID</label><input class="form-control" id="ns-id" placeholder="s007"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group2"><label class="form-label2">Roll Number</label><input class="form-control" id="ns-roll" placeholder="22CS007"></div>
+        <div class="form-group2"><label class="form-label2">Branch</label><input class="form-control" id="ns-branch" placeholder="CSE"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group2"><label class="form-label2">Semester</label><input class="form-control" id="ns-sem" type="number" value="5"></div>
+        <div class="form-group2"><label class="form-label2">Email</label><input class="form-control" id="ns-email" placeholder="student@student.edu"></div>
+      </div>
+      <div class="form-group2"><label class="form-label2">Password</label><input class="form-control" id="ns-pass" type="password" value="pass"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModalDirect()">Cancel</button><button class="btn btn-primary" onclick="saveNewStudent()">Add Student</button></div>
+  `);
+}
+
+function saveNewStudent(){
+  const id=document.getElementById('ns-id').value.trim();
+  const name=document.getElementById('ns-name').value.trim();
+  const roll=document.getElementById('ns-roll').value.trim();
+  const branch=document.getElementById('ns-branch').value.trim();
+  const sem=parseInt(document.getElementById('ns-sem').value)||5;
+  const email=document.getElementById('ns-email').value.trim();
+  const pass=document.getElementById('ns-pass').value.trim();
+  if(!id||!name){showNotif('error','ID and Name required');return;}
+  if(DB.students.find(s=>s.id===id)){showNotif('error','Student ID already exists');return;}
+  DB.students.push({id,name,roll,branch,sem,email,pass,detained:false});
+  closeModalDirect();showNotif('success','Student added successfully');navigateTo('manage-students');
+}
+
+function openEditStudent(id){
+  const s=DB.students.find(x=>x.id===id);
+  openModal(`
+    <div class="modal-head"><div class="modal-title">Edit Student</div><button class="modal-close" onclick="closeModalDirect()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group2"><label class="form-label2">Full Name</label><input class="form-control" id="es-name" value="${s.name}"></div>
+        <div class="form-group2"><label class="form-label2">Roll Number</label><input class="form-control" id="es-roll" value="${s.roll}"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group2"><label class="form-label2">Branch</label><input class="form-control" id="es-branch" value="${s.branch}"></div>
+        <div class="form-group2"><label class="form-label2">Semester</label><input class="form-control" id="es-sem" type="number" value="${s.sem}"></div>
+      </div>
+      <div class="form-group2"><label class="form-label2">Email</label><input class="form-control" id="es-email" value="${s.email}"></div>
+      <div class="form-group2" style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg);border-radius:8px;border:1px solid var(--border)">
+        <input type="checkbox" id="es-detained" ${s.detained?'checked':''} style="width:16px;height:16px;accent-color:var(--red)">
+        <label for="es-detained" style="font-size:13px;color:var(--text);cursor:pointer">Mark as Detained</label>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModalDirect()">Cancel</button><button class="btn btn-primary" onclick="saveEditStudent('${id}')">Save Changes</button></div>
+  `);
+}
+
+function saveEditStudent(id){
+  const s=DB.students.find(x=>x.id===id);
+  s.name=document.getElementById('es-name').value.trim();
+  s.roll=document.getElementById('es-roll').value.trim();
+  s.branch=document.getElementById('es-branch').value.trim();
+  s.sem=parseInt(document.getElementById('es-sem').value)||5;
+  s.email=document.getElementById('es-email').value.trim();
+  s.detained=document.getElementById('es-detained').checked;
+  closeModalDirect();showNotif('success','Student updated');navigateTo('manage-students');
+}
+
+function removeStudent(id){
+  if(!confirm('Remove this student?'))return;
+  const i=DB.students.findIndex(s=>s.id===id);
+  DB.students.splice(i,1);
+  showNotif('success','Student removed');navigateTo('manage-students');
+}
+
+function openAddSubject(){
+  openModal(`
+    <div class="modal-head"><div class="modal-title"><i class="fa-solid fa-book" style="color:var(--accent2);margin-right:8px"></i>Add Subject</div><button class="modal-close" onclick="closeModalDirect()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group2"><label class="form-label2">Subject Name</label><input class="form-control" id="nsub-name" placeholder="Data Structures"></div>
+        <div class="form-group2"><label class="form-label2">Subject Code</label><input class="form-control" id="nsub-id" placeholder="CS401"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group2"><label class="form-label2">Branch</label><input class="form-control" id="nsub-branch" placeholder="CSE"></div>
+        <div class="form-group2"><label class="form-label2">Semester</label><input class="form-control" id="nsub-sem" type="number" value="5"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group2"><label class="form-label2">Assign Teacher</label>
+          <select class="form-control" id="nsub-teacher">
+            ${DB.teachers.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group2"><label class="form-label2">Type</label>
+          <select class="form-control" id="nsub-type">
+            <option value="lecture">Lecture (1 point/class)</option>
+            <option value="lab">Lab (2 points/class)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group2"><label class="form-label2">Credits</label><input class="form-control" id="nsub-credits" type="number" value="3"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModalDirect()">Cancel</button><button class="btn btn-primary" onclick="saveNewSubject()">Add Subject</button></div>
+  `);
+}
+
+function saveNewSubject(){
+  const id=document.getElementById('nsub-id').value.trim();
+  const name=document.getElementById('nsub-name').value.trim();
+  const branch=document.getElementById('nsub-branch').value.trim();
+  const sem=parseInt(document.getElementById('nsub-sem').value)||5;
+  const teacher=document.getElementById('nsub-teacher').value;
+  const type=document.getElementById('nsub-type').value;
+  const credits=parseInt(document.getElementById('nsub-credits').value)||3;
+  if(!id||!name){showNotif('error','Code and Name required');return;}
+  if(DB.subjects.find(s=>s.id===id)){showNotif('error','Subject code already exists');return;}
+  DB.subjects.push({id,name,teacher,branch,sem,type,credits});
+  const t=DB.teachers.find(t=>t.id===teacher);
+  if(t&&!t.subjects.includes(id))t.subjects.push(id);
+  closeModalDirect();showNotif('success','Subject added');navigateTo('manage-subjects');
+}
+
+function removeSubject(id){
+  if(!confirm('Remove this subject?'))return;
+  const i=DB.subjects.findIndex(s=>s.id===id);
+  DB.subjects.splice(i,1);
+  showNotif('success','Subject removed');navigateTo('manage-subjects');
+}
+
+function openLecDetails(lecId){
+  const lec=DB.lectures.find(l=>l.id===lecId);
+  const sub=DB.subjects.find(s=>s.id===lec.subjectId);
+  const rows=DB.students.map(s=>{
+    const status=lec.attendance[s.id]||'absent';
+    return `<tr>
+      <td><div class="flex items-center gap-8"><div class="avatar" style="background:${avatarColor(s.name)}">${initials(s.name)}</div>${s.name}</div></td>
+      <td>${s.roll}</td>
+      <td>${status==='present'?'<span class="badge badge-green">Present</span>':'<span class="badge badge-red">Absent</span>'}</td>
+      <td style="color:${status==='present'?'var(--green)':'var(--text3)'};font-weight:600">${status==='present'?(lec.type==='lab'?2:1):0}</td>
+    </tr>`;
+  }).join('');
+  openModal(`
+    <div class="modal-head"><div class="modal-title">Lecture Details — ${sub?sub.name:'?'}</div><button class="modal-close" onclick="closeModalDirect()">✕</button></div>
+    <div class="modal-body">
+      <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+        <span class="badge badge-blue">${lec.subjectId}</span>
+        <span class="badge badge-teal">${lec.date}</span>
+        ${lec.type==='lab'?'<span class="badge badge-teal">Lab — 2 pts</span>':'<span class="badge badge-blue">Lecture — 1 pt</span>'}
+      </div>
+      <table><thead><tr><th>Student</th><th>Roll</th><th>Status</th><th>Points</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+  `);
+}
+
+function detainStudent(id){
+  const s=DB.students.find(x=>x.id===id);
+  if(!confirm(`Detain ${s.name}?`))return;
+  s.detained=true;
+  showNotif('success',`${s.name} has been detained`);
+  renderView(currentView);
+}
+function undetainStudent(id){
+  const s=DB.students.find(x=>x.id===id);
+  s.detained=false;
+  showNotif('info',`Detention removed for ${s.name}`);
+  renderView(currentView);
+}
+
+// =================== NOTIFICATION ===================
+let notifTimer=null;
+function showNotif(type,msg){
+  const el=document.getElementById('notif');
+  const icon=document.getElementById('notif-icon');
+  const msgEl=document.getElementById('notif-msg');
+  const icons={success:'fa-check',error:'fa-xmark',info:'fa-info'};
+  el.className=`notif show ${type}`;
+  icon.innerHTML=`<i class="fa-solid ${icons[type]||icons.info}"></i>`;
+  msgEl.textContent=msg;
+  if(notifTimer)clearTimeout(notifTimer);
+  notifTimer=setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+// =================== INIT ===================
+setTopbarDate();
+</script>
+</body>
+</html>
