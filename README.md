@@ -18,7 +18,7 @@ EduTrack is a web-based attendance management system designed to simplify and di
 
 ## 🌐 Live Demo
 
-👉 https://attendance-management-system-edu-track.vercel.app
+👉 https://atandance-management-system-edu-tra.vercel.app/
 
 ## 📂 How to Run Locally
 
